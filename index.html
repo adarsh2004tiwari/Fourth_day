@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Responsive Page Example</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+    }
+    .container {
+      display: flex;
+      flex-direction: row;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 250px;
+      background: #eee;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .main-content {
+      flex: 1;
+      padding: 40px;
+      background: #fff;
+      box-sizing: border-box;
+    }
+    /* Hamburger icon for mobile */
+    .menu-toggle {
+      display: none;
+      font-size: 2rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin: 20px;
+    }
+    /* Responsive styles */
+    @media (max-width: 600px) {
+      .container {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        padding: 10px;
+        font-size: 1.1rem;
+      }
+      .main-content {
+        padding: 15px;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .sidebar {
+        display: none;
+      }
+      .sidebar.active {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+  <div class="container">
+    <nav class="sidebar" id="sidebar">
+      <strong>Sidebar Menu</strong>
+      <ul>
+        <li>Dashboard</li>
+        <li>Profile</li>
+        <li>Settings</li>
+      </ul>
+    </nav>
+    <main class="main-content">
+      <h1>Welcome!</h1>
+      <p>This is the main content.</p>
+      <img src="https://via.placeholder.com/400x200" alt="Sample Image" style="max-width:100%;height:auto;">
+    </main>
+  </div>
+  <script>
+    function toggleSidebar() {
+      var el = document.getElementById('sidebar');
+      el.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
